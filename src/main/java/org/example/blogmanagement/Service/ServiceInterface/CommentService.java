@@ -1,4 +1,4 @@
-package org.example.blogmanagement.Service.ServiceInterfaces;
+package org.example.blogmanagement.Service.ServiceInterface;
 
 import org.example.blogmanagement.mongo.Comment;
 

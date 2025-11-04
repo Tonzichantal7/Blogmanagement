@@ -1,14 +1,18 @@
-package org.example.blogmanagement.Service;
+package org.example.blogmanagement.Service.ServiceImplementation;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
-import org.example.blogmanagement.Repository.CommentRepository;
-import org.example.blogmanagement.Repository.PostRepository;
-import org.example.blogmanagement.Service.ServiceInterfaces.PostService;
+import org.example.blogmanagement.Repository.MongoRepo.CommentRepository;
+import org.example.blogmanagement.Repository.JpaRepo.PostRepository;
+import org.example.blogmanagement.Service.ServiceInterface.PostService;
 import org.example.blogmanagement.mongo.Comment;
 import org.example.blogmanagement.mongo.Post;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+
 import java.util.List;
+
 @Data
 @AllArgsConstructor
 @Service
@@ -24,24 +28,26 @@ public class PostServiceImpl implements PostService {
     }
 
     @Override
-    public List<Post> getAllPosts() {
-        return postRepository.findAll();
+    public Page<Post> getAllPosts(Pageable pageable) {
+        return postRepository.findAll(pageable);
     }
 
     @Override
-    public List<Post> searchPosts(String keyword) {
-        return postRepository.searchByKeyword(keyword);
+    public Page<Post> searchPosts(String keyword, Pageable pageable) {
+        if (keyword == null || keyword.isEmpty()) {
+            return postRepository.findAll(pageable);
+        }
+        return postRepository.searchByKeyword(keyword, pageable);
     }
 
     @Override
     public void deletePost(String id) {
-    List<Comment> comments = commentRepository.findByPostId(id);
-    if(comments != null&& !comments.isEmpty()){
-        commentRepository.deleteAll(comments);
-    }
+        List<Comment> comments = commentRepository.findByPostId(id);
+        if (comments != null && !comments.isEmpty()) {
+            commentRepository.deleteAll(comments);
+        }
         postRepository.deleteById(id);
     }
-
 
 
 }

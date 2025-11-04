@@ -1,4 +1,4 @@
-package org.example.blogmanagement.Repository;
+package org.example.blogmanagement.Repository.MongoRepo;
 
 import org.example.blogmanagement.mongo.Comment;
 import org.springframework.data.mongodb.repository.MongoRepository;

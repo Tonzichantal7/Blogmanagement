@@ -1,5 +1,6 @@
-package org.example.blogmanagement.Model;
+package org.example.blogmanagement.mongo;
 
+import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
@@ -11,7 +12,13 @@ import org.springframework.data.mongodb.core.mapping.Document;
 public class Comment {
     @Id
     private String id;
-    private String postId; // reference to Post
+
+    @NotBlank(message = "Post ID  is required!")
+    private String postId;
+
+    @NotBlank(message = "Authur is required")
     private String author;
+
+    @NotBlank(message = "Message cannot be empty!")
     private String message;
 }

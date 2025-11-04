@@ -1,8 +1,8 @@
-package org.example.blogmanagement.Service;
+package org.example.blogmanagement.Service.ServiceImplementation;
 
 import lombok.RequiredArgsConstructor;
-import org.example.blogmanagement.Repository.CommentRepository;
-import org.example.blogmanagement.Service.ServiceInterfaces.CommentService;
+import org.example.blogmanagement.Repository.MongoRepo.CommentRepository;
+import org.example.blogmanagement.Service.ServiceInterface.CommentService;
 import org.example.blogmanagement.mongo.Comment;
 import org.springframework.stereotype.Service;
 
