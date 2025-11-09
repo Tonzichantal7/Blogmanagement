@@ -1,7 +1,6 @@
 spring:
   application:
     name: BlogManagement
-
   datasource:
     url: jdbc:postgresql://localhost:5433/postgres
     username: postgres
@@ -11,10 +10,16 @@ spring:
       ddl-auto: update
     show-sql: true
   data:
-      mongodb:
-        host: localhost
-        port: 27017
-        database: blog_mongo_db
-        uri: mongodb://localhost:27017/blog_mongo_db
+    mongodb:
+      host: localhost
+      port: 27017
+      database: blog_mongo_db
+      uri: mongodb://localhost:27017/blog_mongo_db
+
+# JWT properties (outside spring section)
+jwt:
+  secret: Mysecretekeyismamanhauabn467438bhechantalmuwitonznevbnmsu
+  expiration: 3600000
+
 server:
   port: 8080

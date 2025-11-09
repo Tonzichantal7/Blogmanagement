@@ -3,7 +3,7 @@ package org.example.blogmanagement.Service.ServiceImplementation;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import org.example.blogmanagement.Repository.MongoRepo.CommentRepository;
-import org.example.blogmanagement.Repository.JpaRepo.PostRepository;
+import org.example.blogmanagement.Repository.MongoRepo.PostRepository;
 import org.example.blogmanagement.Service.ServiceInterface.PostService;
 import org.example.blogmanagement.mongo.Comment;
 import org.example.blogmanagement.mongo.Post;

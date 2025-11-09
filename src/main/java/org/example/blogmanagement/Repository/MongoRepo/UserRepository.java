@@ -8,4 +8,10 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface UserRepository  extends JpaRepository<User, Long> {
     Page<User> findAll(Pageable pageable);
+    User findUserByUsername(String username);
+    boolean existsByUsername(String username);
+    User findUserByEmail(String email);
+
+    User findByUsername(String username);
+
 }
